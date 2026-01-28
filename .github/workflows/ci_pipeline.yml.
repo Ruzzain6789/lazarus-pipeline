@@ -1,0 +1,33 @@
+
+name: Lazarus CI Pipeline
+
+# Trigger this pipeline on push to the main branch
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Allows you to run it manually button click
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # Step 1: Download the code from the repo
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    # Step 2: Set up Python
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    # Step 3: Install dependencies
+    - name: Install Dependencies
+      run: |
+        pip install -r app/requirements.txt
+
+    # Step 4: Run a dummy test (We will make this real later)
+    - name: Run Connectivity Test
+      run: |
+        python -c "import flask; print('Flask is installed successfully!')"

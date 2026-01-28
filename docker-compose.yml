@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5001:5001"  # Changed to 5001
+    container_name: lazarus_victim
+    restart: on-failure
