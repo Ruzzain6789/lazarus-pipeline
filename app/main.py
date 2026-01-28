@@ -12,7 +12,7 @@ def hello():
 def crash():
     # This endpoint deliberately crashes the app
     # We will use this later to trigger the AI
-    raise ValueError("CRITICAL_FAILURE: Artificial System Crash Initiated!")
+    return "<h1>Project Lazarus: Recovered</h1><p>Status: System Healed by AI</p>" # FIXED BY AI
 
 if __name__ == '__main__':
     # Run the app on port 5000
