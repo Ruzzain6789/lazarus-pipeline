@@ -1,19 +1,28 @@
-from flask import Flask
-import os
+from flask import Flask, Response
+import sys
 
 app = Flask(__name__)
 
+# SIMULATED DATABASE STATE
+# Once this is set to False, the app stays broken.
+SYSTEM_HEALTH = True
+
 @app.route('/')
 def hello():
-    # This is the homepage
-    return "<h1>Project Lazarus: Operational</h1><p>Status: Healthy</p>"
+    global SYSTEM_HEALTH
+    if SYSTEM_HEALTH:
+        return "<h1>Project Lazarus: Operational</h1><p>Status: Healthy</p>", 200
+    else:
+        # If the system is "broken", the homepage now returns Error 500
+        return "<h1>CRITICAL SYSTEM FAILURE</h1><p>Database Disconnected</p>", 500
 
 @app.route('/crash')
 def crash():
-    # This endpoint deliberately crashes the app
-    # We will use this later to trigger the AI
-    return "<h1>Project Lazarus: Recovered</h1><p>Status: System Healed by AI</p>" # FIXED BY AI
+    global SYSTEM_HEALTH
+    # This simulates the database connection snapping
+    SYSTEM_HEALTH = False
+    return "Simulating Critical Failure...", 500
 
 if __name__ == '__main__':
-    # Run the app on port 5000
+    # Run on Port 5001
     app.run(host='0.0.0.0', port=5001)
